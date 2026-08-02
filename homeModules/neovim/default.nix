@@ -89,7 +89,7 @@
 
       ];
 
-      extraLuaConfig = ''
+      initLua = ''
 
         -- Basic options
 
