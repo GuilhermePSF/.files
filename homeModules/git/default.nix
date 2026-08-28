@@ -2,12 +2,10 @@
   pkgs,
   lib,
   config,
+  my,
   ...
 }:
 
-let
-  userConfig = import ../../config.nix;
-in
 {
   options.gitModule.enable = lib.mkEnableOption "Enable Git Module";
 
@@ -17,8 +15,8 @@ in
 
       settings = {
         user = {
-          name = userConfig.git.name;
-          email = userConfig.git.email;
+          name = my.git.name;
+          email = my.git.email;
         };
 
         init.defaultBranch = "main";
@@ -26,3 +24,4 @@ in
     };
   };
 }
+

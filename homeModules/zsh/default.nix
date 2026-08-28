@@ -2,11 +2,12 @@
   pkgs,
   lib,
   config,
+  my,
   ...
 }:
 
 let
-  aliases = import ./aliases.nix;
+  aliases = import ./aliases.nix { inherit my; };
 in
 {
   options.zshModule.enable = lib.mkEnableOption "Enable Zsh Module";
@@ -14,31 +15,14 @@ in
   config = lib.mkIf config.zshModule.enable {
 
     home.packages = with pkgs; [
-      # --- System Tools ---
+      # --- System / Shell Tools ---
       eza # Better ls
       chafa # Image viewer
       gdu # Disk usage
-      ripgrep # Better grep
-      fd # Better find
-      bat # Better cat
-      fzf # Fuzzy finder
-      zoxide # Smarter cd
       wl-clipboard # Wayland clipboard tool
 
-      # --- Dependencies for your specific Aliases ---
+      # --- Dependencies for specific Aliases ---
       xrandr
-
-      # --- Dev Tools ---
-      go # Go
-      pnpm # JS Package Manager
-
-      # --- Nix Tools ---
-      direnv
-      nix-direnv
-
-      # --- Compilers ---
-      gcc
-      gnumake
     ];
 
     programs.zsh = {
@@ -54,9 +38,11 @@ in
       # Environment Variables
       sessionVariables = {
         LANG = "en_US.UTF-8";
-        EDITOR = "nvim";
-        SUDO_EDITOR = "nvim";
-        BROWSER = "brave";
+        EDITOR = my.default.editor or my.editor or "nvim";
+        SUDO_EDITOR = my.default.editor or my.editor or "nvim";
+        BROWSER = my.default.browser or my.browser or "brave";
+        DEFAULT_BROWSER = my.default.browser or my.browser or "brave";
+        TERMINAL = my.default.terminal or my.terminal or "ghostty";
 
         # History Settings
         HISTFILESIZE = "100000000000";
@@ -89,7 +75,16 @@ in
         # --- Custom Functions ---
         ce() { cd "$@" && code . && exit; }
         co() { cd "$@" && nautilus . > /dev/null 2>&1 & disown; }
+        nix-shell() { command nix-shell "$@" --run "exec zsh" }
+        nix-dev() { command nix develop "''${@:-path:.}" --command "zsh" }
       '';
+    };
+
+    programs.bash.enable = false;
+
+    home.file.".bashrc" = {
+      text = "";
+      force = true;
     };
 
     programs.fzf = {

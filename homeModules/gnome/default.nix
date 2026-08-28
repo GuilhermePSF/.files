@@ -3,12 +3,16 @@
   lib,
   pkgs,
   inputs,
+  my,
   ...
 }:
 
 with lib.hm.gvariant;
 
 let
+  terminal = my.default.terminal or my.terminal or "ghostty";
+  browser = my.default.browser or my.browser or "brave";
+
   gnomeExtensions = with pkgs.gnomeExtensions; [
     pop-shell # Tiling window manager extension
     burn-my-windows # Stylized window closing animations
@@ -89,18 +93,18 @@ in
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/"
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/"
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9/"
-          "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-keybindings/custom10/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom10/"
         ];
       };
 
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
         name = "Launch Terminal";
-        command = "ghostty";
+        command = terminal;
         binding = "<Super>T";
       };
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
         name = "Launch Browser";
-        command = "brave";
+        command = browser;
         binding = "<Super>B";
       };
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {

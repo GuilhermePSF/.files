@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  my,
   ...
 }:
 
@@ -14,7 +15,9 @@
       enable = true;
       clean.enable = true;
       clean.extraArgs = "--keep-since 24h --keep 5";
+      flake = my.nixosConfig;
     };
 
   };
 }
+

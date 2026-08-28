@@ -2,12 +2,15 @@
   pkgs,
   lib,
   config,
+  my,
   ...
 }:
 
 let
-  terminal = "ghostty";
-  browser = "brave";
+  terminal = my.default.terminal or my.terminal or "ghostty";
+  browser = my.default.browser or my.browser or "brave";
+  altTerminal = if terminal == "ghostty" then "alacritty" else "ghostty";
+  altBrowser = if browser == "brave" then "firefox" else "brave";
   cursorName = "Bibata-Modern-Classic";
   cursorSize = 24;
   c_focus = "#33ccffee";
@@ -76,7 +79,9 @@ in
         Mod+V { switch-preset-column-width; }
 
         Mod+Return { spawn "${terminal}"; }
+        Mod+Shift+Return { spawn "${altTerminal}"; }
         Mod+B { spawn "${browser}"; }
+        Mod+Shift+B { spawn "${altBrowser}"; }
         Mod+E { spawn "nautilus"; }
 
         // Display Picker (Quickshell)
