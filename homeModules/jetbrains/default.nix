@@ -12,6 +12,7 @@
 
     home.packages = with pkgs; [
       jetbrains.datagrip
+      jetbrains.idea
     ];
 
     # JetBrains IDEs share a common VM options directory.
