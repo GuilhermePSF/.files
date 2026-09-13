@@ -16,6 +16,9 @@
       gvfs
       gnome-epub-thumbnailer
       ffmpegthumbnailer
+      gphoto2
+      ffmpeg
+      v4l-utils
       evince
       webp-pixbuf-loader
       sushi
