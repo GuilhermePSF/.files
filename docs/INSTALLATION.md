@@ -101,12 +101,6 @@ sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
 -   Ensure network interfaces are correct.
 -   Make any necessary manual adjustments.
 
-#### Regarding `confModules/mounts.nix`
-
-The `confModules/mounts.nix` file in this repository defines system-specific disk mounts from my personal machine.
-
-**Action Required**: You should **delete or clear this file** (`confModules/mounts.nix`) and configure your own mounts (if you even have any) based on your `hardware-configuration.nix` and your specific disk setup. Do not assume the existing mounts will work for you, as they are tied to my specific disk UUIDs and paths.
-
 ### 5. Build and Switch
 
 Now, apply the configuration to your system. This command will build your NixOS system and switch to the new configuration.
