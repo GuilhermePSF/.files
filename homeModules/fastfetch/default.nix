@@ -17,7 +17,7 @@
       {
         "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
         "logo": {
-          "source": "${my.nixosConfig}/homeModules/fastfetch/sunflower.png",
+          "source": "${./cp.png}",
           "height": 10,
           "padding": {
             "top": 0 ,

@@ -16,7 +16,7 @@
     xdg.configFile."ghostty/config".text = ''
       font-family = "FiraCode Nerd Font", "Symbols-Only Nerd Font"
 
-      font-size = 12
+      font-size = 18
 
       window-decoration = false
 
