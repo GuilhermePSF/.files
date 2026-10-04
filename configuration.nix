@@ -16,11 +16,21 @@
     ./confModules/audio.nix
     ./confModules/users.nix
     ./confModules/packages.nix
+    ./confModules/virtualization.nix
     ./confModules/stylix
-    ./confModules/mounts.nix
   ];
 
   stylixModule.enable = true;
+
+  zramSwap.enable = true;
+
+  hardware.xpadneo.enable = true;
+
+  nix.settings = {
+    max-jobs = 2;
+    cores = 4;
+    auto-optimise-store = true;
+  };
 
   time.timeZone = "Europe/Lisbon";
   system.stateVersion = "25.11";

@@ -71,13 +71,12 @@ Follow these steps to add a new application declaratively:
 
 ## Anti-Patterns and Best Practices
 
-### The `packages.nix` File
+### When to Create a Module vs Adding to `packages.nix`
 
-**Anti-Pattern**: Do not add all your personal GUI applications or command-line tools to `confModules/packages.nix`.
+* **Add to `confModules/packages.nix`**: If you only need to install a package with **no declarative configuration** (e.g., standalone CLI utilities, compilers, or applications without custom dotfiles).
+* **Create a `homeModules/` Module**: If you are describing **custom declarative configuration in Nix** (e.g., managing dotfiles via `xdg.configFile`, program settings via `programs.<name>`, policies, themes, or keybindings).
 
-**Best Practice**: The `environment.systemPackages` list in `confModules/packages.nix` is for essential, system-wide packages required by all users or for the system to function correctly (e.g., `git`, `wget`, `bluez`).
-
-Most of your user-facing applications (like browsers, editors, media players) should be managed through dedicated `homeModules` and installed via `home.packages`. This keeps your system configuration clean and ties application packages to their configurations.
+The core philosophy is to configure as much as possible in Nix, while keeping package-only installations in `packages.nix` to avoid redundant empty module boilerplate.
 
 
 
@@ -88,6 +87,32 @@ Nix flakes don't read your working directory directly, they read the Git **index
 This has a very concrete consequence: if you create a new file (say, a new module at `homeModules/my-app/default.nix`) and forget to `git add` it, `nixos-rebuild switch` will fail with a "path does not exist" or similar error — even though the file is right there on disk. Nix isn't being pedantic about cleanliness; it genuinely cannot see the file yet.
 
 **Practical rule**: any time you add a new file to the config, `git add` it *before* rebuilding, not after confirming it works. Otherwise you'll spend time debugging a "missing file" error that's really just an unstaged file.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Repository Structure
@@ -107,13 +132,13 @@ This provides an overview of the configuration's layout.
 │   ├── audio.nix
 │   ├── boot.nix
 │   ├── desktop.nix
-│   ├── mounts.nix
 │   ├── networking.nix
 │   ├── packages.nix
 │   ├── stylix
 │   │   ├── default.nix
 │   │   ├── wallpaper-black.jpg
-│   │   └── wallpaper.jpg
+│   │   ├── wallpaper.jpg
+│   │   └── wallpaper-mine.jpg
 │   └── users.nix
 ├── docs
 │   ├── DAILY_USE.md
@@ -126,11 +151,12 @@ This provides an overview of the configuration's layout.
 ├── .gitignore
 ├── hardware-configuration.nix
 ├── homeModules
+│   ├── alacritty
+│   │   └── default.nix
 │   ├── brave
 │   │   └── default.nix
-│   ├── devtools
-│   │   └── default.nix
 │   ├── fastfetch
+│   │   ├── cp.png
 │   │   ├── default.nix
 │   │   └── sunflower.png
 │   ├── firefox
@@ -147,10 +173,6 @@ This provides an overview of the configuration's layout.
 │   │   └── default.nix
 │   ├── krita
 │   │   └── default.nix
-│   ├── media
-│   │   └── default.nix
-│   ├── minecraft
-│   │   └── default.nix
 │   ├── nautilus
 │   │   └── default.nix
 │   ├── neovim
@@ -163,23 +185,17 @@ This provides an overview of the configuration's layout.
 │   │   └── default.nix
 │   ├── obsidian
 │   │   └── default.nix
-│   ├── organize
-│   │   └── default.nix
-│   ├── pavucontrol
-│   │   └── default.nix
-│   ├── playit
-│   │   └── default.nix
 │   ├── slack
 │   │   └── default.nix
 │   ├── spicetify
-│   │   └── default.nix
-│   ├── steam
 │   │   └── default.nix
 │   ├── vesktop
 │   │   └── default.nix
 │   ├── vscode
 │   │   └── default.nix
 │   ├── zed
+│   │   └── default.nix
+│   ├── zen
 │   │   └── default.nix
 │   └── zsh
 │       ├── aliases.nix
@@ -189,5 +205,5 @@ This provides an overview of the configuration's layout.
 └── scripts
     └── generate-readme.sh
 
-38 directories, 55 files
+33 directories, 51 files
 ```
