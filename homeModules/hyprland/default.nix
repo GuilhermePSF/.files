@@ -2,12 +2,15 @@
   pkgs,
   lib,
   config,
+  my,
   ...
 }:
 
 let
-  terminal = "ghostty";
-  browser = "brave";
+  terminal = my.default.terminal or my.terminal or "ghostty";
+  browser = my.default.browser or my.browser or "brave";
+  altBrowser = if browser == "brave" then "firefox" else "brave";
+  altTerminal = if terminal == "ghostty" then "alacritty" else "ghostty";
   mod = "SUPER";
 
   wallpaperFile = "${config.home.homeDirectory}/.background-image";
@@ -60,19 +63,43 @@ in
         ------------------
         ---- MONITORS ----
         ------------------
-        -- External monitor: always at origin, preferred mode
         hl.monitor({
           output = "",
           mode = "preferred",
           position = "0x0",
           scale = 1,
         })
-        -- Laptop: always below whatever external is present, auto-positioned
         hl.monitor({
           output = "eDP-1",
           mode = "1920x1200@60",
           position = "auto-down",
           scale = 1,
+        })
+
+        -------------------------------
+        ---- WINDOWS AND WORKSPACES ----
+        -------------------------------
+        -- GLFW apps that don't set their own class default to class "GLFW"
+        hl.window_rule({
+          name = "float-glfw",
+          match = { class = "^(GLFW)$" },
+          float = true,
+        })
+        -- GLFW apps under native Wayland often ship with no class/app_id set at all
+        hl.window_rule({
+          name = "float-glfw",
+          match = { class = "^$" },
+          float = true,
+        })
+        -- Force JetBrains modal/floating dialogs to stay pinned and on top
+        hl.window_rule({
+          name = "jetbrains-floating",
+          match = {
+            class = "^(jetbrains-.*)$",
+            float = true,
+          },
+          pin = true,
+          stay_focused = true,
         })
 
         -------------------------------
@@ -149,7 +176,9 @@ in
 
         -- Apps & Shell (Noctalia integrated)
         hl.bind(mod .. " + Return", hl.dsp.exec_cmd("${terminal}"))
+        hl.bind(mod .. " + SHIFT + Return", hl.dsp.exec_cmd("${altTerminal}"))
         hl.bind(mod .. " + B", hl.dsp.exec_cmd("${browser}"))
+        hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("${altBrowser}"))
         hl.bind(mod .. " + E", hl.dsp.exec_cmd("nautilus"))
         hl.bind(mod .. " + Space", hl.dsp.exec_cmd([[${noctalia "launcher" "toggle"}]]))
         hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd([[${noctalia "sessionMenu" "toggle"}]]))
@@ -157,11 +186,11 @@ in
 
         hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region"))
 
-        hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd(
-          "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 0.3"
-        ))
         hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd(
           "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 1.0"
+        ))
+        hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd(
+          "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 0.3"
         ))
 
         -- Navigation (HJKL)
@@ -171,10 +200,6 @@ in
         hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 
         -- Window Shifting
-        -- NOTE: verify hl.dsp.window.move's direction form against
-        -- https://wiki.hypr.land/Configuring/Basics/Binds/ and the
-        -- Dispatchers page -- the Lua dispatcher surface is still new and
-        -- some signatures may differ slightly from what's assumed here.
         hl.bind(mod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
         hl.bind(mod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
         hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
@@ -185,7 +210,7 @@ in
         hl.bind("XF86AudioNext", hl.dsp.exec_cmd([[${noctalia "media" "next"}]]), { locked = true })
         hl.bind("XF86AudioPrev", hl.dsp.exec_cmd([[${noctalia "media" "previous"}]]), { locked = true })
 
-        -- Volume / brightness (repeating + locked, like the old bindel)
+        -- Volume / brightness
         hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd([[${noctalia "volume" "increase"}]]), { locked = true, repeating = true })
         hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd([[${noctalia "volume" "decrease"}]]), { locked = true, repeating = true })
         hl.bind("XF86AudioMute", hl.dsp.exec_cmd([[${noctalia "volume" "muteOutput"}]]), { locked = true, repeating = true })
@@ -198,12 +223,12 @@ in
         hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
         hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-        -- Lid switch — lock & suspend when closed
+        -- Lid switch
         hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd([[${noctalia "sessionMenu" "lockAndSuspend"}]]), { locked = true })
 
-        -- Workspaces: mod+[0-9] to switch, mod+SHIFT+[0-9] to move window
+        -- Workspaces
         for i = 1, 10 do
-          local key = i % 10 -- 10 maps to key 0
+          local key = i % 10
           hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
           hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
         end
