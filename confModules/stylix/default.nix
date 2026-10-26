@@ -14,9 +14,9 @@
       autoEnable = true;
       enableReleaseChecks = false;
 
-      image = ./wallpaper.jpg;
+      image = ./wallpaper-luv.jpg;
 
-      base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+      base16Scheme = "${pkgs.base16-schemes}/share/themes/black-metal.yaml";
 
       cursor = {
         package = pkgs.bibata-cursors;
