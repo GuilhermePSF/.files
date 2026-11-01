@@ -77,17 +77,37 @@ let
     };
 
     "[c]" = {
-      "editor.defaultFormatter" = "ms-vscode.cpptools";
+      "editor.defaultFormatter" = "llvm-vs-code-extensions.vscode-clangd";
     };
 
     # ==========================================================
     # Language Support
     # ==========================================================
+    "clangd.arguments" = [
+      "--background-index"
+      "--clang-tidy"
+      "--completion-style=detailed"
+      "--header-insertion=iwyu"
+    ];
+    "clangd.fallbackFlags" = [
+      "-Wall"
+      "-Wextra"
+      "-I/run/current-system/sw/include/glib-2.0"
+      "-I/run/current-system/sw/lib/glib-2.0/include"
+    ];
+
     "javascript.updateImportsOnFileMove.enabled" = "always";
     "typescript.updateImportsOnFileMove.enabled" = "always";
 
     "zig.zls.enabled" = "on";
     "svg.preview.mode" = "svg";
+
+    "go.alternateTools" = {
+      "go" = "/run/current-system/sw/bin/go";
+      "gopls" = "/run/current-system/sw/bin/gopls";
+    };
+    "go.toolsManagement.autoUpdate" = false;
+    "go.toolsManagement.checkForUpdates" = "off";
 
     # ==========================================================
     # Markdown
@@ -188,6 +208,9 @@ let
 
     # --- Language-Specific Tools ---
     jakebecker.elixir-ls
+    dtoplak.vscode-glsllint
+    slevesque.shader
+
     # Haskell
     haskell.language-haskell
 
@@ -267,5 +290,15 @@ in
         };
       };
     };
+
+    xdg.configFile."clangd/config.yaml".text = ''
+      CompileFlags:
+        Add:
+          - -I/run/current-system/sw/include/glib-2.0
+          - -I/run/current-system/sw/lib/glib-2.0/include
+
+      Diagnostics:
+        UnusedIncludes: None
+    '';
   };
 }
