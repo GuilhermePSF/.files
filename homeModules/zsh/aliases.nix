@@ -1,6 +1,5 @@
-let
-  userConfig = import ../../config.nix;
-in
+{ my }:
+
 {
   shellAliases = {
     # --- System & Misc ---
@@ -8,11 +7,11 @@ in
     c = "clear";
     nv = "nvim";
     files = "nautilus . > /dev/null 2>&1 & disown";
-    sybau = "(cd ${userConfig.nixosConfig} && ./scripts/generate-readme.sh) && nh os switch --update && nh clean all --keep-since 24h --keep 3";
+    sybau = "(cd ${my.nixosConfig} && ./scripts/generate-readme.sh) && nh os switch --update && nh clean all --keep-since 2h --keep 3";
 
     # --- Custom Commands ---
     # Updates the documentation.
-    gen-docs = "(cd ${userConfig.nixosConfig} && ./scripts/generate-readme.sh)";
+    gen-docs = "(cd ${my.nixosConfig} && ./scripts/generate-readme.sh)";
 
     open = "nautilus";
     diskusage = "gdu";
@@ -66,7 +65,6 @@ in
     grss = "git restore --staged";
     gwip = "git commit -m 'WIP'";
     guncommit = "git reset --soft HEAD~1 && grss .";
-    gh = "git log --pretty=oneline --abbrev-commit";
 
     # --- Clipboard ---
     cpy = "wl-copy";
