@@ -3,46 +3,84 @@
 {
   documentation = {
     enable = true;
+
     man = {
       enable = true;
-      generateCaches = true;
+      cache.enable = true;
     };
+
     dev.enable = true;
   };
 
-  # programs.steam = {
-  #   enable = true;
-  # };
-
   environment.systemPackages = with pkgs; [
-    protontricks
-    typst
+    # --- Core System & Shell Utilities ---
     wget
     git
     tree
     btop
-    ngrok
     wl-clipboard
     bluez
     bluez-tools
-    nixfmt
-    gemini-cli
-    alacritty
     man-pages
     man-pages-posix
     usbutils
+    pciutils
+
+    # --- CLI Tools & Productivity ---
+    ripgrep
+    fd
+    bat
+    hyperfine
+    exercism
+    ngrok
+    nixfmt
+    poppler-utils
+    unstable.antigravity-cli
+    onlyoffice-desktopeditors
+
+    # --- Compilers, Languages & Toolchains ---
+    gcc
+    gnumake
+    pkg-config
     glib
     glib.dev
-    pkg-config
-    exercism
-    hyperfine
+    valgrind
+    clang-tools
+    bear
+    rust-bin.stable.latest.default
+    python3
+    python3Packages.uv
+    python313Packages.scapy
+    nodejs_22
+    bun
+    pnpm
+    go
+    gopls
+    zig
+    odin
+    jdk21
+    typst
+
+    # --- Media, Audio & Gaming Utilities ---
+    mpv
+    inkscape
+    loupe
     qbittorrent
+    pavucontrol
+    crosspipe
+    easyeffects
+    steam-run
+    mangohud
+    protontricks
+    gamescope
 
+    # --- Standalone Applications ---
+    termius
+    github-cli
     opencode
-
+    seamly2d
     eduvpn-client
-
-    poppler-utils
+    prismlauncher
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -54,18 +92,32 @@
     openssl
   ];
 
-  services.flatpak.enable = true;
+  services.openssh = {
+    enable = true;
+  };
+
+  environment.pathsToLink = [
+    "/include"
+    "/lib/pkgconfig"
+    "/share/pkgconfig"
+  ];
 
   environment.variables = {
     NH_FLAKE = my.nixosConfig;
-    TERMINAL = "ghostty";
     NIXOS_OZONE_WL = "1";
+    TERMINAL = my.default.terminal or my.terminal or "ghostty";
+    BROWSER = my.default.browser or my.browser or "brave";
+    DEFAULT_BROWSER = my.default.browser or my.browser or "brave";
+    EDITOR = my.default.editor or my.editor or "nvim";
+    TERM = "xterm-256color";
+    NIXPKGS_ALLOW_INSECURE = "1";
+    PKG_CONFIG_PATH = "/run/current-system/sw/lib/pkgconfig:/run/current-system/sw/share/pkgconfig";
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "daily";
-    options = "--delete-generations +5";
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
   };
 
   nix.settings.experimental-features = [
@@ -73,3 +125,4 @@
     "flakes"
   ];
 }
+
