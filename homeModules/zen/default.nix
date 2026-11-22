@@ -14,6 +14,8 @@
   options.zenModule.enable = lib.mkEnableOption "Enable Zen Browser Module";
 
   config = lib.mkIf config.zenModule.enable {
+    stylix.targets.zen-browser.profileNames = [ "default" ];
+
     programs.zen-browser = {
       enable = true;
 

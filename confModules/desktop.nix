@@ -17,7 +17,7 @@ in
     package = pkgs.niri;
   };
 
-  services.xserver.desktopManager.gnome.enable = builtins.elem "gnome" activeDesktops;
+  services.desktopManager.gnome.enable = builtins.elem "gnome" activeDesktops;
 
   services.displayManager.ly.enable = true;
 
@@ -35,15 +35,6 @@ in
   };
 
   programs.dconf.enable = true;
-
-  # Virtualisation
-  virtualisation.libvirtd.enable = true;
-  virtualisation.docker.enable = true;
-  virtualisation.docker.package = pkgs.docker_29;
-
-  # Wireshark
-  programs.wireshark.enable = true;
-  programs.wireshark.package = pkgs.wireshark;
 
   # Flatpak
   services.flatpak.enable = true;

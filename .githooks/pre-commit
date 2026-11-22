@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+
+# Run documentation generator before committing
+if [ -f "./scripts/generate-readme.sh" ]; then
+  ./scripts/generate-readme.sh
+  if git status --porcelain docs/DAILY_USE.md | grep -q "docs/DAILY_USE.md"; then
+    git add docs/DAILY_USE.md
+  fi
+fi

@@ -26,12 +26,6 @@
       enable = true;
       customIcons = with config.system; [
         {
-          inherit name;
-          lineTop = with nixos; distroName + " " + codeName + " (" + version + ")";
-          lineBottom = "Survival Mode, No Cheats, Version: " + nixos.release;
-          imgName = "nixos";
-        }
-        {
           name = "nixos";
           lineTop = with nixos; distroName + " " + codeName + " (" + version + ")";
           lineBottom = "Survival Mode, No Cheats, Version: " + nixos.release;

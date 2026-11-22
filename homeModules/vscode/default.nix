@@ -103,8 +103,8 @@ let
     "svg.preview.mode" = "svg";
 
     "go.alternateTools" = {
-      "go" = "/run/current-system/sw/bin/go";
-      "gopls" = "/run/current-system/sw/bin/gopls";
+      "go" = "${pkgs.go}/bin/go";
+      "gopls" = "${pkgs.gopls}/bin/gopls";
     };
     "go.toolsManagement.autoUpdate" = false;
     "go.toolsManagement.checkForUpdates" = "off";

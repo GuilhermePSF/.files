@@ -11,8 +11,8 @@ let
   browser = my.default.browser or my.browser or "brave";
   altTerminal = if terminal == "ghostty" then "alacritty" else "ghostty";
   altBrowser = if browser == "brave" then "firefox" else "brave";
-  cursorName = "Bibata-Modern-Classic";
-  cursorSize = 24;
+  cursorName = config.stylix.cursor.name;
+  cursorSize = config.stylix.cursor.size;
   c_focus = "#33ccffee";
   c_inactive = "#595959aa";
 

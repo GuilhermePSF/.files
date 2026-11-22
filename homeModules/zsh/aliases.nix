@@ -7,7 +7,7 @@
     c = "clear";
     nv = "nvim";
     files = "nautilus . > /dev/null 2>&1 & disown";
-    sybau = "(cd ${my.nixosConfig} && ./scripts/generate-readme.sh) && nh os switch --update && nh clean all --keep-since 2h --keep 3";
+    sybau = "nh os switch --update && nh clean all --keep-since 2h --keep 3";
 
     # --- Custom Commands ---
     # Updates the documentation.
@@ -16,15 +16,12 @@
     open = "nautilus";
     diskusage = "gdu";
     birth = "stat / | grep 'Birth' | sed 's/Birth: //g' | cut -b 2-11";
-    brt = "xrandr --output eDP-1 --brightness";
     timestamp = "date -u +\"%Y%m%d%H%M%S\"";
 
     # --- Fixes / Utils ---
     history = "history 1";
     h = "history";
-    kb = "setxkbmap us";
     df = "df -h -x tmpfs";
-    nosuspend = "xset s off & xset -dpms";
 
     # Running Playit via Nix Run as you requested
     playit = "nix run github:pedorich-n/playit-nixos-module#playit-cli -- start";

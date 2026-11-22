@@ -110,7 +110,6 @@
     DEFAULT_BROWSER = my.default.browser or my.browser or "brave";
     EDITOR = my.default.editor or my.editor or "nvim";
     TERM = "xterm-256color";
-    NIXPKGS_ALLOW_INSECURE = "1";
     PKG_CONFIG_PATH = "/run/current-system/sw/lib/pkgconfig:/run/current-system/sw/share/pkgconfig";
   };
 

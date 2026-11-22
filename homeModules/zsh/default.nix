@@ -20,14 +20,11 @@ in
       chafa # Image viewer
       gdu # Disk usage
       wl-clipboard # Wayland clipboard tool
-
-      # --- Dependencies for specific Aliases ---
-      xrandr
     ];
 
     programs.zsh = {
       enable = true;
-      dotDir = ".config/nvim";
+      dotDir = "${config.xdg.configHome}/zsh";
       enableCompletion = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;

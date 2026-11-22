@@ -16,9 +16,9 @@ let
   wallpaperFile = "${config.home.homeDirectory}/.background-image";
 
   ### CURSOR POINTER CONFIGURATION ###
-  cursorName = "Bibata-Modern-Classic";
-  cursorPackage = pkgs.bibata-cursors;
-  cursorSize = 24;
+  cursorName = config.stylix.cursor.name;
+  cursorPackage = config.stylix.cursor.package;
+  cursorSize = config.stylix.cursor.size;
 
   noctalia = action: cmd: "noctalia-shell ipc call \"${action}\" \"${cmd}\"";
   toast =

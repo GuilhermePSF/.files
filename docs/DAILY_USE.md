@@ -89,32 +89,6 @@ This has a very concrete consequence: if you create a new file (say, a new modul
 **Practical rule**: any time you add a new file to the config, `git add` it *before* rebuilding, not after confirming it works. Otherwise you'll spend time debugging a "missing file" error that's really just an unstaged file.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Repository Structure
 
 This provides an overview of the configuration's layout.
@@ -138,8 +112,11 @@ This provides an overview of the configuration's layout.
 │   │   ├── default.nix
 │   │   ├── wallpaper-black.jpg
 │   │   ├── wallpaper.jpg
-│   │   └── wallpaper-mine.jpg
-│   └── users.nix
+│   │   ├── wallpaper-luv.jpg
+│   │   ├── wallpaper-mine.jpg
+│   │   └── wallpaper-myway.jpg
+│   ├── users.nix
+│   └── virtualization.nix
 ├── docs
 │   ├── DAILY_USE.md
 │   └── INSTALLATION.md
@@ -160,6 +137,8 @@ This provides an overview of the configuration's layout.
 │   │   ├── default.nix
 │   │   └── sunflower.png
 │   ├── firefox
+│   │   └── default.nix
+│   ├── flatpak
 │   │   └── default.nix
 │   ├── ghostty
 │   │   └── default.nix
@@ -205,5 +184,5 @@ This provides an overview of the configuration's layout.
 └── scripts
     └── generate-readme.sh
 
-33 directories, 51 files
+34 directories, 55 files
 ```
