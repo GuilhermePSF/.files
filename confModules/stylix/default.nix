@@ -49,6 +49,7 @@
         plymouth.enable = true;
         grub.enable = false;
         console.enable = true;
+        gtksourceview.enable = false;
       };
     };
   };

@@ -28,6 +28,7 @@ in
   home.stateVersion = "26.05";
   home.enableNixpkgsReleaseCheck = false;
   stylix.enableReleaseChecks = false;
+  stylix.targets.gtksourceview.enable = false;
 
   # Enable desktop environments listed in my.desktops
   niriModule.enable = builtins.elem "niri" activeDesktops;

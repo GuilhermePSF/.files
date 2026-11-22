@@ -30,6 +30,8 @@
     max-jobs = 2;
     cores = 4;
     auto-optimise-store = true;
+    builders-use-substitutes = true;
+    always-allow-substitutes = true;
   };
 
   time.timeZone = "Europe/Lisbon";
