@@ -73,6 +73,9 @@
     mangohud
     protontricks
     gamescope
+    cage
+    xwayland-satellite
+    libxkbcommon
 
     # --- Standalone Applications ---
     termius
@@ -90,6 +93,7 @@
     stdenv.cc.cc.lib
     zlib
     openssl
+    libxkbcommon
   ];
 
   services.openssh = {
@@ -117,6 +121,11 @@
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
+  };
+
+  programs.gamescope = {
+    enable = true;
+    capSysNice = true;
   };
 
   nix.settings.experimental-features = [

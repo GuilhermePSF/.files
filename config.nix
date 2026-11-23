@@ -9,10 +9,11 @@ rec {
   homeDirectory = "/home/${username}";
 
   # Desktop Environments to install and configure (can enable multiple)
-  # Options: "hyprland", "niri", "gnome"
+  # Options: "hyprland", "niri", "gnome", "waylandcraft"
   desktops = [
     "hyprland"
     "niri"
+    "waylandcraft"
   ];
   defaultDesktop = "hyprland";
 
