@@ -22,5 +22,12 @@
     my.username
   ];
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    shellInit = ''
+      if [ "$ZDOTDIR" = "${my.homeDirectory}/.config/nvim" ]; then
+        export ZDOTDIR="${my.homeDirectory}/.config/zsh"
+      fi
+    '';
+  };
 }
