@@ -112,8 +112,6 @@
     prismlauncher
   ];
 
-  nixpkgs.config.allowUnfree = true;
-
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc.lib
@@ -153,10 +151,5 @@
     enable = true;
     capSysNice = true;
   };
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
 }
 

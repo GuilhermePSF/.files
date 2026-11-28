@@ -1,6 +1,18 @@
 {
   description = "My NixOS configuration with flakes";
 
+  nixConfig = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    builders-use-substitutes = true;
+    always-allow-substitutes = true;
+    auto-optimise-store = true;
+    max-jobs = 2;
+    cores = 4;
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -71,12 +83,29 @@
             inherit inputs my;
           };
           modules = [
+            ./hardware-configuration.nix
             ./configuration.nix
 
             inputs.minegrub-world-sel-theme.nixosModules.default
 
             stylix.nixosModules.stylix
             {
+              nix.settings = {
+                experimental-features = [
+                  "nix-command"
+                  "flakes"
+                ];
+                auto-optimise-store = true;
+                builders-use-substitutes = true;
+                always-allow-substitutes = true;
+                max-jobs = 2;
+                cores = 4;
+                accept-flake-config = true;
+              };
+              nix.registry.nixpkgs.flake = inputs.nixpkgs;
+              nix.channel.enable = false;
+
+              nixpkgs.config.allowUnfree = true;
               nixpkgs.overlays = [
                 inputs.nix-vscode-extensions.overlays.default
                 inputs.zed-extensions.overlays.default
