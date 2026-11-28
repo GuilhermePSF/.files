@@ -31,6 +31,8 @@
     fd
     bat
     hyperfine
+    watchexec
+    entr
     exercism
     ngrok
     nixfmt
