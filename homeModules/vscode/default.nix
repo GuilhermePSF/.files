@@ -180,7 +180,8 @@ let
     "latex-workshop.view.pdf.viewer" = "tab";
     "latex-workshop.view.pdf.ref.viewer" = "tab";
     "latex-workshop.view.pdf.internal.synctex.keybinding" = "double-click";
-    "latex-workshop.latex.autoBuild.run" = "onSave";
+    "latex-workshop.latex.autoBuild.run" = "onFileChange";
+    "latex-workshop.latex.autoBuild.interval" = 1000;
     "latex-workshop.latex.autoClean.run" = "onBuilt";
     "latex-workshop.latex.clean.subfolder.enabled" = true;
     "latex-workshop.latex.clean.fileTypes" = [
@@ -210,8 +211,8 @@ let
     ];
     "latex-workshop.intellisense.package.enabled" = true;
     "latex-workshop.hover.preview.enabled" = true;
-    "latex-workshop.message.error.show" = true;
-    "latex-workshop.message.warning.show" = true;
+    "latex-workshop.message.error.show" = false;
+    "latex-workshop.message.warning.show" = false;
 
     "latex-workshop.latex.recipes" = [
       {
@@ -361,6 +362,7 @@ let
     ziglang.vscode-zig
 
     # --- Tools ---
+    eamodio.gitlens
     jnoortheen.nix-ide
     usernamehw.errorlens
 
@@ -375,7 +377,6 @@ let
     # --- Formatting / Git / JS-Web Tools ---
     bradlc.vscode-tailwindcss
     dbaeumer.vscode-eslint
-    eamodio.gitlens
     esbenp.prettier-vscode
     mhutchie.git-graph
     pkief.material-icon-theme
@@ -396,7 +397,6 @@ let
     pfwobcke.vscode-ttf
     phoenixframework.phoenix
     plibither8.remove-comments
-    tomoki1207.pdf
     twxs.cmake
     zhuangtongfa.material-theme
 
