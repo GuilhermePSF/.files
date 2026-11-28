@@ -253,6 +253,7 @@ let
     danielgavin.ols
     golang.go
     haskell.haskell
+    justusadam.language-haskell
     rust-lang.rust-analyzer
     ziglang.vscode-zig
 
@@ -282,9 +283,6 @@ let
     jakebecker.elixir-ls
     dtoplak.vscode-glsllint
     slevesque.shader
-
-    # Haskell
-    haskell.language-haskell
 
     # --- Misc / File-Type Tools ---
     caponetto.vscode-diff-viewer
