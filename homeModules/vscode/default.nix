@@ -59,6 +59,12 @@ let
 
     "files.associations" = {
       "*.md" = "markdown";
+      "*.puml" = "diagram-plantuml";
+      "*.plantuml" = "diagram-plantuml";
+      "*.pu" = "diagram-plantuml";
+      "*.iuml" = "diagram-plantuml";
+      "*.wsd" = "diagram-plantuml";
+      "*.tex" = "latex";
     };
 
     # ==========================================================
@@ -152,6 +158,68 @@ let
       "favourites"
       "Yari"
     ];
+
+    # ==========================================================
+    # PlantUML
+    # ==========================================================
+    "plantuml.command" = "${pkgs.plantuml}/bin/plantuml";
+    "plantuml.jar" = "${pkgs.plantuml}/lib/plantuml.jar";
+    "plantuml.java" = "${pkgs.jdk21}/bin/java";
+    "plantuml.previewAutoUpdate" = true;
+    "plantuml.previewSnapIndicators" = true;
+    "plantuml.exportFormat" = "svg";
+
+    "[diagram-plantuml]" = {
+      "editor.wordWrap" = "on";
+    };
+
+    # ==========================================================
+    # LaTeX Workshop
+    # ==========================================================
+    "latex-workshop.view.pdf.viewer" = "tab";
+    "latex-workshop.view.pdf.ref.viewer" = "tab";
+    "latex-workshop.view.pdf.internal.synctex.keybinding" = "double-click";
+    "latex-workshop.latex.autoBuild.run" = "onSave";
+    "latex-workshop.latex.autoClean.run" = "onBuilt";
+    "latex-workshop.latex.clean.subfolder.enabled" = true;
+    "latex-workshop.latex.clean.fileTypes" = [
+      "*.aux"
+      "*.bbl"
+      "*.blg"
+      "*.idx"
+      "*.ind"
+      "*.lof"
+      "*.lot"
+      "*.out"
+      "*.toc"
+      "*.acn"
+      "*.acr"
+      "*.alg"
+      "*.glg"
+      "*.glo"
+      "*.gls"
+      "*.ist"
+      "*.fls"
+      "*.log"
+      "*.fdb_latexmk"
+      "*.snm"
+      "*.nav"
+      "*.vrb"
+      "*.synctex.gz"
+    ];
+    "latex-workshop.intellisense.package.enabled" = true;
+    "latex-workshop.hover.preview.enabled" = true;
+    "latex-workshop.message.error.show" = true;
+    "latex-workshop.message.warning.show" = true;
+
+    "[latex]" = {
+      "editor.wordWrap" = "on";
+      "editor.quickSuggestions" = {
+        "other" = true;
+        "comments" = false;
+        "strings" = true;
+      };
+    };
   };
 
   # Extensions available directly from nixpkgs' vscode-extensions set.
@@ -191,6 +259,10 @@ let
     # --- Tools ---
     jnoortheen.nix-ide
     usernamehw.errorlens
+
+    # --- Documentation & Typesetting ---
+    jebbs.plantuml
+    james-yu.latex-workshop
   ];
 
   # Extensions only available via the community marketplace overlay
@@ -265,6 +337,12 @@ in
       profiles.default = {
         userSettings = vscodeSettings;
         extensions = nixpkgsExtensions ++ marketplaceExtensions;
+        keybindings = [
+          {
+            key = "alt+x";
+            command = "editor.action.inlineSuggest.toggle";
+          }
+        ];
       };
     };
 

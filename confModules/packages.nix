@@ -60,6 +60,9 @@
     odin
     jdk21
     typst
+    plantuml
+    graphviz
+    texliveMedium
 
     # --- Media, Audio & Gaming Utilities ---
     mpv
