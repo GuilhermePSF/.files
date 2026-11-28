@@ -65,6 +65,7 @@ let
       "*.iuml" = "diagram-plantuml";
       "*.wsd" = "diagram-plantuml";
       "*.tex" = "latex";
+      "*.lhs" = "literate haskell";
     };
 
     # ==========================================================
@@ -212,6 +213,104 @@ let
     "latex-workshop.message.error.show" = true;
     "latex-workshop.message.warning.show" = true;
 
+    "latex-workshop.latex.recipes" = [
+      {
+        name = "latexmk";
+        tools = [ "latexmk" ];
+      }
+      {
+        name = "lhs2TeX -> pdflatex (quick)";
+        tools = [
+          "lhs2TeX"
+          "pdflatex"
+        ];
+      }
+      {
+        name = "lhs2TeX -> pdflatex (full)";
+        tools = [
+          "lhs2TeX"
+          "pdflatex"
+          "bibtex"
+          "makeindex"
+          "pdflatex"
+          "pdflatex"
+        ];
+      }
+      {
+        name = "make quick";
+        tools = [ "make quick" ];
+      }
+      {
+        name = "make full";
+        tools = [ "make full" ];
+      }
+    ];
+
+    "latex-workshop.latex.tools" = [
+      {
+        name = "latexmk";
+        command = "latexmk";
+        args = [
+          "-synctex=1"
+          "-interaction=nonstopmode"
+          "-file-line-error"
+          "-pdf"
+          "-outdir=%OUTDIR%"
+          "%DOC%"
+        ];
+        env = {};
+      }
+      {
+        name = "lhs2TeX";
+        command = "lhs2TeX";
+        args = [
+          "-o"
+          "%DOCFILE%.tex"
+          "%DOCFILE%.lhs"
+        ];
+        env = {};
+      }
+      {
+        name = "pdflatex";
+        command = "pdflatex";
+        args = [
+          "-synctex=1"
+          "-interaction=nonstopmode"
+          "-file-line-error"
+          "%DOCFILE%.tex"
+        ];
+        env = {};
+      }
+      {
+        name = "bibtex";
+        command = "bibtex";
+        args = [
+          "%DOCFILE%"
+        ];
+        env = {};
+      }
+      {
+        name = "makeindex";
+        command = "makeindex";
+        args = [
+          "%DOCFILE%"
+        ];
+        env = {};
+      }
+      {
+        name = "make quick";
+        command = "make";
+        args = [ "quick" ];
+        env = {};
+      }
+      {
+        name = "make full";
+        command = "make";
+        args = [ "full" ];
+        env = {};
+      }
+    ];
+
     "[latex]" = {
       "editor.wordWrap" = "on";
       "editor.quickSuggestions" = {
@@ -219,6 +318,10 @@ let
         "comments" = false;
         "strings" = true;
       };
+    };
+
+    "[literate haskell]" = {
+      "editor.wordWrap" = "on";
     };
   };
 

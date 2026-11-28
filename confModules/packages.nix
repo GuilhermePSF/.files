@@ -62,7 +62,28 @@
     typst
     plantuml
     graphviz
-    texliveMedium
+    ghc
+    lhs2tex
+    (texlive.combine {
+      inherit (texlive)
+        scheme-medium
+        stmaryrd
+        polytable
+        lazylist
+        adjustbox
+        footmisc
+        bigfoot
+        outlines
+        titling
+        paratype
+        mathastext
+        titlesec
+        leading
+        xypic
+        circuitikz
+        newtx
+        varwidth;
+    })
 
     # --- Media, Audio & Gaming Utilities ---
     mpv
