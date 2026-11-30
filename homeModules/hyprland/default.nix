@@ -205,6 +205,16 @@ in
         hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
         hl.bind(mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 
+        -- Workspace Shifting between Monitors (e.g. top screen to bottom screen)
+        hl.bind(mod .. " + ALT + J", hl.dsp.workspace.move({ monitor = "down" }))
+        hl.bind(mod .. " + ALT + K", hl.dsp.workspace.move({ monitor = "up" }))
+        hl.bind(mod .. " + ALT + H", hl.dsp.workspace.move({ monitor = "left" }))
+        hl.bind(mod .. " + ALT + L", hl.dsp.workspace.move({ monitor = "right" }))
+        hl.bind(mod .. " + ALT + down", hl.dsp.workspace.move({ monitor = "down" }))
+        hl.bind(mod .. " + ALT + up", hl.dsp.workspace.move({ monitor = "up" }))
+        hl.bind(mod .. " + ALT + left", hl.dsp.workspace.move({ monitor = "left" }))
+        hl.bind(mod .. " + ALT + right", hl.dsp.workspace.move({ monitor = "right" }))
+
         -- Media Controls (Noctalia)
         hl.bind("XF86AudioPlay", hl.dsp.exec_cmd([[${noctalia "media" "playPause"}]]), { locked = true })
         hl.bind("XF86AudioNext", hl.dsp.exec_cmd([[${noctalia "media" "next"}]]), { locked = true })
