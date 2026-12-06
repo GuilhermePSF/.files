@@ -1,7 +1,7 @@
 { pkgs, lib, my, ... }:
 
 let
-  activeDesktops = my.desktops or [ (my.default.desktop or my.desktop or "hyprland") ];
+  activeDesktops = my.desktops or [ (my.default.desktop or my.desktop or "sway") ];
 in
 {
   imports = [ ./desktop/waylandcraft-session.nix ];
@@ -12,6 +12,12 @@ in
     enable = builtins.elem "hyprland" activeDesktops;
     xwayland.enable = true;
     withUWSM = true;
+  };
+
+  programs.sway = {
+    enable = builtins.elem "sway" activeDesktops;
+    wrapperFeatures.gtk = true;
+    xwayland.enable = true;
   };
 
   programs.niri = {
@@ -29,10 +35,10 @@ in
   # Portals
   xdg.portal = {
     enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-hyprland
-      pkgs.xdg-desktop-portal-gtk
-    ];
+    extraPortals =
+      lib.optionals (builtins.elem "hyprland" activeDesktops) [ pkgs.xdg-desktop-portal-hyprland ]
+      ++ lib.optionals (builtins.elem "sway" activeDesktops) [ pkgs.xdg-desktop-portal-wlr ]
+      ++ [ pkgs.xdg-desktop-portal-gtk ];
     config.common.default = "*";
   };
 
