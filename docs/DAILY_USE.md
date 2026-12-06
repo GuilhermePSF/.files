@@ -105,6 +105,8 @@ This provides an overview of the configuration's layout.
 ├── confModules
 │   ├── audio.nix
 │   ├── boot.nix
+│   ├── desktop
+│   │   └── waylandcraft-session.nix
 │   ├── desktop.nix
 │   ├── networking.nix
 │   ├── packages.nix
@@ -131,6 +133,8 @@ This provides an overview of the configuration's layout.
 │   ├── alacritty
 │   │   └── default.nix
 │   ├── brave
+│   │   └── default.nix
+│   ├── claude-code
 │   │   └── default.nix
 │   ├── fastfetch
 │   │   ├── cp.png
@@ -168,9 +172,13 @@ This provides an overview of the configuration's layout.
 │   │   └── default.nix
 │   ├── spicetify
 │   │   └── default.nix
+│   ├── sway
+│   │   └── default.nix
 │   ├── vesktop
 │   │   └── default.nix
 │   ├── vscode
+│   │   └── default.nix
+│   ├── waylandcraft
 │   │   └── default.nix
 │   ├── zed
 │   │   └── default.nix
@@ -184,5 +192,5 @@ This provides an overview of the configuration's layout.
 └── scripts
     └── generate-readme.sh
 
-34 directories, 55 files
+38 directories, 59 files
 ```

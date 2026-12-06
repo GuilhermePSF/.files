@@ -61,6 +61,7 @@ in
   slackModule.enable = true;
   jetbrainsModule.enable = true;
   flatpakModule.enable = true;
+  claudeCodeModule.enable = true;
 
   # System-wide MIME default associations (dynamically reflects default.browser)
   xdg.mimeApps = {
@@ -111,6 +112,7 @@ in
     ./homeModules/vesktop
     ./homeModules/slack
     ./homeModules/flatpak
+    ./homeModules/claude-code
 
     # External Home Manager modules
     inputs.zed-extensions.homeManagerModules.default
