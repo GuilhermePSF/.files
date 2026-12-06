@@ -2,6 +2,8 @@
 
 let
   activeDesktops = my.desktops or [ (my.default.desktop or my.desktop or "sway") ];
+  kbLayout = my.keyboard.layout or "us";
+  kbVariant = my.keyboard.variant or "altgr-intl";
 in
 {
   imports = [ ./desktop/waylandcraft-session.nix ];
@@ -29,7 +31,14 @@ in
 
   services.displayManager.ly.enable = true;
 
-  # Trackpad settings
+  # Keyboard & Trackpad settings
+  services.xserver.xkb =
+    {
+      layout = kbLayout;
+    }
+    // lib.optionalAttrs (kbVariant != null && kbVariant != "") {
+      variant = kbVariant;
+    };
   services.libinput.touchpad.disableWhileTyping = false;
 
   # Portals

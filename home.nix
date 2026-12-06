@@ -77,6 +77,51 @@ in
     };
   };
 
+  # Restrict dead-key accents to Portuguese and map acute + c to cedilla (ç/Ç)
+  home.file.".XCompose" = lib.mkIf (my.keyboard.portugueseAccentsOnly or false) {
+    text = ''
+    # Acute (á, é, í, ó, ú, ç)
+    <dead_acute> <a> : "á" aacute
+    <dead_acute> <A> : "Á" Aacute
+    <dead_acute> <e> : "é" eacute
+    <dead_acute> <E> : "É" Eacute
+    <dead_acute> <i> : "í" iacute
+    <dead_acute> <I> : "Í" Iacute
+    <dead_acute> <o> : "ó" oacute
+    <dead_acute> <O> : "Ó" Oacute
+    <dead_acute> <u> : "ú" uacute
+    <dead_acute> <U> : "Ú" Uacute
+    <dead_acute> <c> : "ç" ccedilla
+    <dead_acute> <C> : "Ç" Ccedilla
+    <dead_acute> <space> : "'" apostrophe
+    <dead_acute> <dead_acute> : "´" acute
+
+    # Grave (à)
+    <dead_grave> <a> : "à" agrave
+    <dead_grave> <A> : "À" Agrave
+    <dead_grave> <space> : "`" grave
+    <dead_grave> <dead_grave> : "`" grave
+
+    # Circumflex (â, ê, ô)
+    <dead_circumflex> <a> : "â" acircumflex
+    <dead_circumflex> <A> : "Â" Acircumflex
+    <dead_circumflex> <e> : "ê" ecircumflex
+    <dead_circumflex> <E> : "Ê" Ecircumflex
+    <dead_circumflex> <o> : "ô" ocircumflex
+    <dead_circumflex> <O> : "Ô" Ocircumflex
+    <dead_circumflex> <space> : "^" asciicircum
+    <dead_circumflex> <dead_circumflex> : "^" asciicircum
+
+    # Tilde (ã, õ)
+    <dead_tilde> <a> : "ã" atilde
+    <dead_tilde> <A> : "Ã" Atilde
+    <dead_tilde> <o> : "õ" otilde
+    <dead_tilde> <O> : "Õ" Otilde
+    <dead_tilde> <space> : "~" asciitilde
+    <dead_tilde> <dead_tilde> : "~" asciitilde
+    '';
+  };
+
   imports = [
     # Desktops & Window Managers (Configured)
     ./homeModules/gnome

@@ -11,6 +11,8 @@ let
   browser = my.default.browser or my.browser or "brave";
   altBrowser = if browser == "brave" then "firefox" else "brave";
   altTerminal = if terminal == "ghostty" then "alacritty" else "ghostty";
+  kbLayout = my.keyboard.layout or "us";
+  kbVariant = my.keyboard.variant or "altgr-intl";
   mod = "SUPER";
 
   wallpaperFile = "${config.home.homeDirectory}/.background-image";
@@ -130,7 +132,8 @@ in
             focus_on_activate = true,
           },
           input = {
-            kb_layout = "us",
+            kb_layout = "${kbLayout}",
+            ${lib.optionalString (kbVariant != null && kbVariant != "") ''kb_variant = "${kbVariant}",''}
             follow_mouse = 1,
             touchpad = {
               natural_scroll = true,

@@ -11,6 +11,8 @@ let
   browser = my.default.browser or my.browser or "brave";
   altTerminal = if terminal == "ghostty" then "alacritty" else "ghostty";
   altBrowser = if browser == "brave" then "firefox" else "brave";
+  kbLayout = my.keyboard.layout or "us";
+  kbVariant = my.keyboard.variant or "altgr-intl";
   cursorName = config.stylix.cursor.name;
   cursorSize = config.stylix.cursor.size;
   c_focus = "#33ccffee";
@@ -43,7 +45,7 @@ in
 
     xdg.configFile."niri/config.kdl".text = ''
       input {
-        keyboard { xkb { layout "us"; }; }
+        keyboard { xkb { layout "${kbLayout}"; ${lib.optionalString (kbVariant != null && kbVariant != "") ''variant "${kbVariant}"; ''} }; }
         touchpad { tap; natural-scroll; dwt; }
         focus-follows-mouse
       }

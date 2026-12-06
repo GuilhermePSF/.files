@@ -57,6 +57,15 @@ rec {
   # NixOS Configuration
   nixosConfig = "${homeDirectory}/nixos-config";
 
+  # Keyboard Configuration
+  #
+  # XKB layout/variant and Compose accent behavior.
+  keyboard = {
+    layout = "us";
+    variant = "altgr-intl";
+    portugueseAccentsOnly = true; # Restrict dead-key accents to Portuguese & map acute + c to ç/Ç
+  };
+
   # Obsidian Configuration
   obsidianVault = "GUIs Vault";
   obsidianVaultId = "guilhermesVault";
