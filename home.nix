@@ -33,6 +33,7 @@ in
   # Enable desktop environments listed in my.desktops
   niriModule.enable = builtins.elem "niri" activeDesktops;
   hyprlandModule.enable = builtins.elem "hyprland" activeDesktops;
+  waylandcraftModule.enable = builtins.elem "waylandcraft" activeDesktops;
   gnomeModule.enable = builtins.elem "gnome" activeDesktops;
 
   # Terminals (configured in config.nix: my.terminals)
@@ -80,6 +81,7 @@ in
     # Desktops & Window Managers (Configured)
     ./homeModules/gnome
     ./homeModules/hyprland
+    ./homeModules/waylandcraft
     ./homeModules/niri
 
     # Terminals (Configured)
